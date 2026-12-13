@@ -4,7 +4,7 @@ game 'gta5'
 name 'forge-npwd-mail'
 author 'PierreMoraes'
 description 'Forge Mail app for Forge NPWD through PR Bridge'
-version '1.0.2'
+version '1.0.3'
 repository 'https://github.com/Qbox-project/npwd_qbx_mail'
 
 client_script 'client/client.lua'

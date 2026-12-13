@@ -74,7 +74,10 @@ RegisterNetEvent('qb-phone:server:sendNewMail', function(data)
     if id then sendMailToCitizen(id, data) end
 end)
 AddEventHandler('qb-phone:server:sendNewMailToOffline', sendMailToCitizen)
-pr_lib.addCommand('testemail', {help='Enviar e-mail de teste',restricted='group.admin'}, function(src)
+pr_lib.addCommand('testemail', {
+    help = 'Enviar e-mail de teste', restricted = 'group.admin', access = 'admin', ace = 'command.testemail',
+}, function(src)
+    if src <= 0 or not pr_lib.ace.isPlayerAceAllowed(src, 'command.testemail') then return end
     local id = owner(src)
     if id then sendMailToCitizen(id, {sender='Forge',subject='Teste de e-mail',message='Integração PR Bridge funcionando.'}) end
 end)
